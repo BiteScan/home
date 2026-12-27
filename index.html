@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>Bite Scan</title>
-    <link rel="icon" type="image/png" href="./favicon (2).png">
+<link rel="icon" type="image/png" href="./favicon (2).png">
+<title>Bite Scan — معاينة</title>
 <meta name="claude:search" content="A bilingual Arabic and English preview of the Bite Scan website, a digital QR menu service for restaurants and cafes. It has a demo menu, sample packages and a dark navy and cyan design.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
@@ -38,6 +38,30 @@ html,body{overflow-x:hidden}nav{position:sticky;top:env(safe-area-inset-top,0px)
 nav{background:transparent;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tabs-mob{display:none}
 @media(max-width:760px){.tabs-mob{display:block;margin:18px 0 0}.tabs-desk{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.stage .phone{animation:bob 5s ease-in-out infinite alternate}.chip{animation:bob 3.5s ease-in-out infinite alternate}.float{animation:glow 2.4s ease-in-out infinite alternate}
+.item{animation:slide .5s ease both}.item:nth-of-type(3){animation-delay:.12s}.item:nth-of-type(4){animation-delay:.24s}
+h1 em{background-size:200% 100%;animation:shine 4s ease-in-out infinite alternate}
+.card,button{transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-6px)}button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
+@keyframes bob{to{translate:0 -12px}}@keyframes glow{to{box-shadow:0 0 55px #00D9FFaa}}@keyframes slide{from{opacity:0;transform:translateX(24px)}}@keyframes shine{from{background-image:linear-gradient(90deg,#42BFFF,#50D0C9,#00D9FF);background-position:0}to{background-image:linear-gradient(90deg,#42BFFF,#50D0C9,#00D9FF);background-position:100%}}}
+@media all{
+.stage{isolation:isolate;padding-top:34px}
+.stage::before{content:"";position:absolute;z-index:-1;left:50%;top:60px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:conic-gradient(#00D9FF,#42BFFF00,#FF9B54,#20BFC200,#00D9FF);filter:blur(38px);opacity:.65}
+.stage .phone{width:256px;position:relative;overflow:hidden;transform:perspective(900px) rotateY(-17deg) rotateX(7deg) rotate(7deg);margin-block:8px 26px;border-color:#0b1730;box-shadow:0 0 0 2px #00D9FF,16px 16px 0 -2px #20BFC2,30px 40px 55px #000a,0 0 50px #00D9FF77}
+.phone::before{content:"";display:block;width:80px;height:20px;margin:-6px auto 10px;border-radius:20px;background:#000}
+.phone::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff30 50%,transparent 60%) 150% 0/250% 100% no-repeat}
+.phone .item{font-size:.9rem;padding:9px}
+.stage .chip{display:block;z-index:2;font-weight:700;box-shadow:0 8px 24px #0009,0 0 18px #00D9FF66}
+.stage .chip:nth-of-type(1){top:8px!important;left:0!important}
+.stage .chip:nth-of-type(2){top:330px;bottom:auto!important;right:0!important;background:#FF9B54;color:#071426;border-color:#FF9B54}
+}
+@media(prefers-reduced-motion:no-preference){
+.stage::before{animation:spin 9s linear infinite}.phone::after{animation:sweep 4s ease-in-out infinite}
+.stage .phone{animation:sway 5s ease-in-out infinite alternate}
+@keyframes spin{to{rotate:360deg}}@keyframes sweep{60%,100%{background-position:-150% 0}}
+@keyframes sway{to{transform:perspective(900px) rotateY(13deg) rotateX(3deg) rotate(-5deg);translate:0 -10px}}}
+@media(min-width:761px){.stage .phone{width:290px}.float{position:static;width:max-content;margin:10px auto 0;padding:0 14px 14px}}
+@media(min-width:1100px){.float{position:absolute;left:-70px;top:45%;margin:0}.float .qr{width:130px;height:130px}}
 </style></head><body><main id="app"></main>
 <script>
 // ضع رقم واتساب هنا مع رمز البلد، أرقام فقط. مثال الشكل: 20XXXXXXXXXX
@@ -69,4 +93,10 @@ app.innerHTML=`<nav><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAA
 app.addEventListener("click",e=>{if(e.target.closest("nav a"))document.querySelector("nav").classList.remove("open")});
 app.onclick=e=>{const b=e.target.closest("button");if(!b)return;if("l"in b.dataset)l=1-l;if("r"in b.dataset)r=+b.dataset.r;if("m"in b.dataset){document.querySelector("nav").classList.toggle("open");return}if("w"in b.dataset&&WA){const v=[...document.querySelectorAll("#app input,#app textarea")].map(x=>x.value.trim()).filter(Boolean).join(" - ");window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Bite Scan: "+v),"_blank");return}if("w"in b.dataset){note=true;draw();document.querySelector("[role=status]").scrollIntoView({block:"center"});return}draw()};
 draw();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){
+const up=[{opacity:0,transform:"translateY(32px)"},{opacity:1,transform:"none"}];
+document.querySelectorAll(".hero>div:first-child>*").forEach((e,i)=>e.animate(up,{duration:700,delay:i*130,fill:"backwards",easing:"ease-out"}));
+const io=new IntersectionObserver(a=>a.filter(x=>x.isIntersecting).forEach((x,i)=>{io.unobserve(x.target);x.target.style.opacity="";x.target.animate(up,{duration:600,delay:i*90,fill:"backwards",easing:"ease-out"})}),{threshold:.1});
+document.querySelectorAll("#app h2,#app .grid>.card,#app details,#app h2+.card,footer").forEach(e=>{e.style.opacity=0;io.observe(e)});
+}
 </script></body></html>
